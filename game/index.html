@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Future Skill Pathfinder - Stechie Kids</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="../images/stechielogo.png" type="image/png"> <!-- Link to main site logo -->
+</head>
+<body>
+    <div class="game-outer-container">
+        <header class="game-header">
+            <a href="../index.html" class="back-link">
+                <img src="../images/stechielogo.png" alt="Stechie Kids Logo" class="game-logo">
+                Back to Stechie Kids
+            </a>
+            <h1>Future Skill Pathfinder</h1>
+        </header>
+
+        <div class="game-container">
+            <div id="game-elements">
+                <div id="game-board">
+                    <!-- Game board elements (walls, gems, player) will be dynamically added here by JavaScript -->
+                </div>
+                <div class="game-stats">
+                    <p>Time: <span id="timer">0s</span></p>
+                    <p>Moves: <span id="moves">0</span></p>
+                    <p>Gems Left: <span id="gems-left">5</span></p>
+                </div>
+            </div>
+
+            <div class="controls-info">
+                <p>Use Arrow Keys or On-Screen Buttons to move the Stechie Kid ( <span class="player-avatar-info"></span> )!</p>
+                <p>Collect all 5 Skill Gems, as fast as you can!</p>
+            </div>
+            <div id="message-area">
+                Press 'Start Game' to begin!
+            </div>
+
+            <div id="touch-controls">
+                <button class="control-btn" id="btn-up" aria-label="Move Up">↑</button>
+                <div>
+                    <button class="control-btn" id="btn-left" aria-label="Move Left">←</button>
+                    <button class="control-btn" id="btn-down" aria-label="Move Down">↓</button>
+                    <button class="control-btn" id="btn-right" aria-label="Move Right">→</button>
+                </div>
+            </div>
+            <button id="start-reset-button">Start Game</button>
+        </div>
+
+        <div id="results-screen" class="hide">
+            <h2>Path Cleared! Well Done!</h2>
+            <p>Your Time: <span id="final-time"></span></p>
+            <p>Total Moves: <span id="final-moves"></span></p>
+            <p>Your Speed Rating: <strong id="speed-rating"></strong></p>
+            <div class="performance-meter-container">
+                <div class="performance-meter-track">
+                    <div id="performance-meter-fill"></div>
+                </div>
+                <span id="performance-score-text">Score: 0%</span>
+            </div>
+            <p id="results-message"></p>
+            <button id="play-again-button">Play Again</button>
+
+            <div class="registration-form-container game-reg-form main-site-form-style">
+                <h3>Ready to Boost Your Child's Skills?</h3>
+                <p>Stechie Kids helps your child navigate the future with confidence. Register for a course or learn more!</p>
+                <form id="game-registration-form" class="registration-form">
+                    <div class="form-group">
+                        <label for="parent_name_game">Parent/Guardian Name:</label>
+                        <input type="text" id="parent_name_game" name="parent_name_game" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email_game">Email Address:</label>
+                        <input type="email" id="email_game" name="email_game" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course_game">Course of Interest:</label>
+                        <select id="course_game" name="course_game" required>
+                            <option value="">--Select a Course--</option>
+                            <option value="AOC">Art of Communication (AOC)</option>
+                            <option value="PSP">Problem Solving Power (PSP)</option>
+                            <option value="PCM">Productive Computer Mastery (PCM)</option>
+                            <option value="COD">Coding for Kids (COD)</option>
+                            <option value="VRE">VR & EdTech Innovators (VRE)</option>
+                            <option value="Trial">Free Trial Inquiry</option>
+                            <option value="MoreInfo">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="cta-button register-button game-submit">Learn More / Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SoundCloud Embed for Background Music -->
+    <div id="soundcloud-player-container" style="position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0;">
+        <iframe id="soundcloud-widget" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+                src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/140308106&color=%2300A99D&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false">
+        </iframe>
+    </div>
+
+    <!-- Sound Effects (REPLACE src WITH YOUR ACTUAL FILENAMES AND FORMATS) -->
+    <audio id="sfx-move" preload="auto"><source src="audio/move.wav" type="audio/wav"></audio>
+    <audio id="sfx-collect" preload="auto"><source src="audio/collect-gem.wav" type="audio/wav"></audio>
+    <audio id="sfx-win" preload="auto"><source src="audio/win-game.wav" type="audio/wav"></audio>
+    <audio id="sfx-bump" preload="auto"><source src="audio/bump-wall.wav" type="audio/wav"></audio>
+
+    <script src="https://w.soundcloud.com/player/api.js"></script> <!-- SoundCloud Widget API -->
+    <script src="script.js"></script>
+</body>
+</html>

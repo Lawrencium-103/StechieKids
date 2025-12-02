@@ -1,0 +1,299 @@
+/* Define CSS Variables for this game page specifically */
+:root {
+    --primary-dark: #0D1B2A;
+    --secondary-dark: #1B263B;
+    --accent-blue: #415A77;
+    --accent-vibrant: #00A99D;
+    --text-light: #E0E1DD;
+    --card-background: #142335; /* Used for form */
+    --border-radius: 8px;
+    --font-main: 'Poppins', sans-serif; /* Assuming Poppins is available via HTML link or @import */
+}
+
+body {
+    font-family: var(--font-main);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.game-outer-container {
+    width: 100%;
+    max-width: 700px;
+}
+
+.game-header {
+    width: 100%;
+    padding: 10px 0 20px 0;
+    text-align: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 169, 157, 0.3);
+}
+.game-header .back-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--accent-vibrant);
+    font-weight: 600;
+    padding: 8px 12px;
+    border: 2px solid var(--accent-vibrant);
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    margin-bottom: 10px;
+}
+.game-header .back-link:hover {
+    background-color: var(--accent-vibrant);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+.game-header .game-logo {
+    max-height: 28px;
+    margin-right: 10px;
+}
+.game-header h1 {
+    color: var(--text-light);
+    font-size: clamp(1.6em, 4vw, 2em);
+    text-shadow: 0 0 10px rgba(0, 169, 157, 0.5);
+    margin: 0;
+}
+
+.game-container {
+    background-color: rgba(27, 38, 59, 0.85);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(65, 90, 119, 0.5);
+    text-align: center;
+    width: 100%;
+    border: 1px solid var(--accent-blue);
+}
+
+#game-elements {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#game-board {
+    position: relative;
+    border: 3px solid var(--accent-vibrant);
+    margin: 0 auto 15px auto;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    background-color: var(--primary-dark);
+    border-radius: 5px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.wall-tile, .gem-tile, .player-tile {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.15s ease-out, opacity 0.3s ease;
+}
+
+.wall-tile {
+    background: repeating-linear-gradient(
+        45deg, #304055, #304055 8px, var(--accent-blue) 8px, var(--accent-blue) 16px
+    );
+    border-radius: 2px;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.3);
+}
+
+.player-tile {
+    background-color: var(--accent-vibrant);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent-vibrant), inset 0 0 4px rgba(224, 225, 221, 0.3);
+    z-index: 10;
+}
+.player-avatar-info {
+    display: inline-block; width: 0.9em; height: 0.9em;
+    background-color: var(--accent-vibrant); border-radius: 50%;
+    vertical-align: middle; box-shadow: 0 0 5px var(--accent-vibrant);
+}
+
+.gem-tile {
+    border-radius: 50%;
+    animation: pulse-gem 1.8s infinite ease-in-out alternate;
+    z-index: 5;
+}
+.gem-tile::before {
+    content: ''; position: absolute; width: 40%; height: 40%;
+    background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 60%);
+    border-radius: 50%; transform: translate(-15%, -15%);
+}
+
+@keyframes pulse-gem {
+    from { transform: scale(0.9); box-shadow: 0 0 6px var(--gem-color, transparent); }
+    to { transform: scale(1.1); box-shadow: 0 0 12px var(--gem-color, transparent), 0 0 20px var(--gem-color, transparent); }
+}
+
+.communication { background-color: #FFD700; --gem-color: #FFD700;}
+.problem-solving { background-color: #4CAF50; --gem-color: #4CAF50;}
+.computer-mastery { background-color: #2196F3; --gem-color: #2196F3;}
+.coding { background-color: #F44336; --gem-color: #F44336;}
+.vr-edtech { background-color: #9C27B0; --gem-color: #9C27B0;}
+
+.gem-tile.collected {
+    opacity: 0;
+    transform: scale(1.8) rotate(75deg) !important;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 320px;
+    margin: 10px auto;
+    padding: 8px;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+.game-stats p { margin: 0 5px; color: var(--text-light); }
+
+.controls-info { font-size: 0.9em; margin-bottom: 10px; line-height: 1.5; }
+
+#message-area {
+    margin-top: 10px; padding: 10px;
+    background-color: rgba(0, 169, 157, 0.1);
+    border: 1px solid rgba(0, 169, 157, 0.5);
+    border-radius: var(--border-radius); min-height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; transition: all 0.3s ease;
+}
+#message-area.win {
+    background-color: #4CAF50; color: white; border-color: #388E3C;
+    animation: win-pulse 1s 2;
+}
+@keyframes win-pulse {
+    0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); }
+}
+
+#start-reset-button, #play-again-button {
+    background: var(--accent-vibrant); color: var(--primary-dark);
+    padding: 10px 20px; border-radius: var(--border-radius); font-weight: 700;
+    border: none; cursor: pointer; transition: all 0.3s ease;
+    margin-top: 15px; font-size: 1em; text-transform: uppercase; letter-spacing: 0.5px;
+}
+#start-reset-button:hover, #play-again-button:hover {
+    background: lighten(var(--accent-vibrant), 10%); transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 169, 157, 0.3);
+}
+
+/* Touch Controls Styling */
+#touch-controls {
+    margin-top: 20px; display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+}
+#touch-controls > div { display: flex; justify-content: center; gap: 15px; }
+.control-btn {
+    background-color: var(--accent-blue); color: var(--text-light);
+    border: 2px solid var(--primary-dark); border-radius: 50%;
+    width: 60px; height: 60px; font-size: 1.8em; font-weight: bold;
+    cursor: pointer; display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.control-btn:active { background-color: var(--accent-vibrant); transform: scale(0.95); }
+
+/* Results Screen */
+#results-screen {
+    padding: 20px; margin-top: 20px;
+    background-color: rgba(13, 27, 42, 0.9);
+    border-radius: 10px; border: 1px solid var(--accent-vibrant);
+}
+#results-screen h2 { color: var(--accent-vibrant); font-size: 1.8em; }
+#results-screen p { color: var(--text-light); margin-bottom: 10px; font-size: 1.1em; }
+#speed-rating { color: #FFD700; }
+
+.performance-meter-container {
+    width: 80%; max-width: 300px; margin: 15px auto; text-align: center;
+}
+.performance-meter-track {
+    height: 25px; background-color: var(--accent-blue);
+    border-radius: 15px; overflow: hidden;
+    border: 2px solid var(--primary-dark);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+}
+#performance-meter-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #F44336 0%, #FFEB3B 50%, #4CAF50 100%);
+    border-radius: 13px 0 0 13px;
+    transition: width 0.8s ease-out;
+}
+#performance-score-text {
+    display: block; margin-top: 5px; font-size: 0.9em; font-weight: bold;
+}
+
+/* Registration Form in Game Results */
+.game-reg-form.main-site-form-style .registration-form {
+    background: var(--card-background); padding: 30px;
+    border-radius: var(--border-radius); box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border: 1px solid var(--accent-blue); max-width: 500px;
+    margin-left: auto; margin-right: auto;
+}
+.game-reg-form.main-site-form-style .form-group { margin-bottom: 20px; }
+.game-reg-form.main-site-form-style .form-group label {
+    color: var(--text-light); opacity: 0.9; font-weight: 600;
+    display: block; margin-bottom: 8px; text-align: left;
+}
+.game-reg-form.main-site-form-style .form-group input[type="text"],
+.game-reg-form.main-site-form-style .form-group input[type="email"],
+.game-reg-form.main-site-form-style .form-group select {
+    width: 100%; padding: 12px 15px;
+    border: 1px solid var(--accent-blue); border-radius: var(--border-radius);
+    background-color: var(--primary-dark); color: var(--text-light);
+    font-size: 1em; box-sizing: border-box;
+}
+.game-reg-form.main-site-form-style .form-group input:focus,
+.game-reg-form.main-site-form-style .form-group select:focus {
+    outline: none; border-color: var(--accent-vibrant);
+    box-shadow: 0 0 0 2px rgba(0, 169, 157, 0.3);
+}
+.game-reg-form.main-site-form-style .form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2300A99D' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 15px center; background-size: 16px;
+}
+.game-reg-form.main-site-form-style .cta-button.register-button {
+    background-color: var(--accent-vibrant); color: var(--primary-dark) !important;
+    width: 100%; padding: 12px 25px; border-radius: var(--border-radius);
+    font-weight: 700; transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none; cursor: pointer; font-size: 1.05em;
+}
+.game-reg-form.main-site-form-style .cta-button.register-button:hover {
+    background: lighten(var(--accent-vibrant), 10%); transform: translateY(-2px);
+}
+
+.hide { display: none !important; }
+
+@media (max-width: 480px) {
+    .game-outer-container { padding: 10px; }
+    .game-container { padding: 15px; }
+    #game-board { max-width: calc(100vw - 40px); }
+    .game-stats { font-size: 0.8em; flex-wrap: wrap; justify-content: center;}
+    .game-stats p { margin: 2px 8px;}
+    .game-header h1 {font-size: 1.4em;}
+    .back-link { padding: 6px 10px; font-size: 0.9em;}
+    .game-logo {max-height: 24px;}
+    #results-screen h2 { font-size: 1.5em;}
+    #results-screen p { font-size: 1em;}
+    .control-btn { width: 50px; height: 50px; font-size: 1.5em; }
+    #touch-controls > div { gap: 10px; }
+}
+
+/* If Poppins font is not linked in game/index.html, uncomment this: */
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap'); */

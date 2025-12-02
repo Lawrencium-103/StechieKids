@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses - Stechie Kids</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/stechielogo.png" type="image/png">
+
+    <!-- New styles for the Vision Image and Carousel -->
+    <style>
+        /* Vision Image Section */
+        .vision-image-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .vision-image-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            padding: 8px; /* Creates the border effect */
+            background: linear-gradient(135deg, rgba(0, 169, 157, 0.5), rgba(252, 163, 17, 0.5)); /* Gradient border colors */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .vision-image-wrapper img {
+            display: block;
+            width: 100%;
+            border-radius: 10px; /* Inner radius for the image */
+        }
+        .vision-image-section h2 {
+            margin-bottom: 15px;
+        }
+        .vision-image-section .section-intro {
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 40px;
+        }
+
+        /* Course Carousel Section */
+        #course-carousel-section {
+            padding: 80px 0;
+            background-color: var(--dark-blue-bg); /* Assuming this variable is in your main style.css */
+        }
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+            /* This mask creates the fade-out effect at the edges */
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .carousel-track {
+            display: flex;
+            /* Width is (number of cards) * (card width + gap). Here, 10 cards * 320px */
+            width: calc(320px * 10);
+            animation: scroll 40s linear infinite;
+        }
+        .carousel-track:hover {
+            animation-play-state: paused; /* Pause on hover */
+        }
+        .carousel-card {
+            width: 300px; /* Slightly smaller than the calculated width to account for gap */
+            margin: 0 10px;
+            flex-shrink: 0;
+            background: var(--card-bg); /* Assuming from your style.css */
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .carousel-card .course-icon-wrapper {
+            margin-bottom: 15px;
+        }
+        .carousel-card h4 {
+            color: var(--accent-teal); /* Assuming from your style.css */
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .carousel-card p {
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                /* Move the track by the width of the first set of cards (5 cards * 320px) */
+                transform: translateX(calc(-320px * 5));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/stechielogo.png" alt="Stechie Kids Logo"></a>
+            </div>
+            <nav>
+                 <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span class="bar"></span> <span class="bar"></span> <span class="bar"></span>
+                </button>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-submenu">
+                        <a href="courses.html" class="active">Our Courses</a>
+                         <ul class="submenu">
+                            <li><a href="courses/course-aoc.html">Art of Communication</a></li>
+                            <li><a href="courses/course-psp.html">Problem Solving Power</a></li>
+                            <li><a href="courses/course-pcm.html">Productive Computer Mastery</a></li>
+                            <li><a href="courses/course-cod.html">Coding for Kids</a></li>
+                            <li><a href="courses/course-vre.html">VR & EdTech Innovators</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="cta-button-item"><a href="#register-courses" class="cta-button">Register Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero course-page-hero" style="min-height: 50vh; background-image: url('images/hero-background.jpg');">
+             <div class="hero-content">
+                <h1 data-aos="fade-down">Empower Your Child: Our Life-Changing Courses</h1>
+                <p data-aos="fade-up" data-aos-delay="100">Each Stechie Kids course (ages 6-18) is a stepping stone to a brighter, tech-enabled future. <span class="transformation-focus">Explore the pathways to their success.</span></p>
+            </div>
+        </section>
+
+        <section id="all-courses">
+            <div class="container">
+                <h2 data-aos="fade-up">Explore Our Full Curriculum</h2>
+                <p class="section-intro" data-aos="fade-up" data-aos-delay="100">
+                    Designed by experts and loved by kids, our courses blend fun with foundational skills crucial for navigating and shaping the future.
+                </p>
+                <div class="course-grid">
+                    <!-- Existing 5 course cards remain unchanged -->
+                    <div class="course-card" data-aos="fade-up">
+                        <div class="course-icon-wrapper"><img src="images/AOC.png" alt="Art of Communication" class="course-icon"></div>
+                        <h3>Art of Communication (AOC - Level 1)</h3>
+                        <p>We help your child talk clearly, listen well, and get along with others through fun games, stories, and group play. <span class="transformation-focus">Essential for leadership and life.</span></p>
+                        <a href="courses/course-aoc.html" class="cta-button">View AOC Details</a>
+                    </div>
+                    <div class="course-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="course-icon-wrapper"><img src="images/psp.png" alt="Problem Solving Power" class="course-icon"></div>
+                        <h3>Problem Solving Power (PSP - Level 2)</h3>
+                        <p>We show your child how to crack tough stuff, like puzzles or tricky questions, with easy steps they can use anywhere. <span class="transformation-focus">Builds resilience and critical thinking.</span></p>
+                        <a href="courses/course-psp.html" class="cta-button">View PSP Details</a>
+                    </div>
+                    <div class="course-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="course-icon-wrapper"><img src="images/pcm.png" alt="Productive Computer Mastery" class="course-icon"></div>
+                        <h3>Productive Computer Mastery (PCM - Level 3)</h3>
+                        <p>We teach your child to use computers for real things—writing letters, making lists, or designing pictures they’ll show off. <span class="transformation-focus">Key skills for school and future careers.</span></p>
+                        <a href="courses/course-pcm.html" class="cta-button">View PCM Details</a>
+                    </div>
+                    <div class="course-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="course-icon-wrapper"><img src="images/cod.png" alt="Coding for Kids" class="course-icon"></div>
+                        <h3>Coding for Kids (COD - Level 4)</h3>
+                        <p>We let your child make games, cartoons, and little programs with tools like Scratch and Python—stuff they’ll love showing you. <span class="transformation-focus">Unlocks creativity and tech opportunities.</span></p>
+                        <a href="courses/course-cod.html" class="cta-button">View COD Details</a>
+                    </div>
+                    <div class="course-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="course-icon-wrapper"><img src="images/r2.png" alt="VR & Educational Tech Innovators" class="course-icon"></div>
+                        <h3>VR & Educational Tech Innovators (VRE - Level 5)</h3>
+                        <p>Your child dives into the exciting world of Virtual Reality (VR) and its applications in Education, creating immersive learning experiences. <span class="transformation-focus">Become a pioneer in EdTech.</span></p>
+                        <a href="courses/course-vre.html" class="cta-button">View VRE Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Vision Image Section -->
+        <section class="vision-image-section">
+            <div class="container">
+                <h2 data-aos="fade-up">The World of 2040 Awaits</h2>
+                <p class="section-intro" data-aos="fade-up" data-aos-delay="100">
+                    The skills learned today are the tools they'll use to build tomorrow. We're not just teaching courses; we're preparing them for their future.
+                </p>
+                <div class="vision-image-wrapper" data-aos="zoom-in-up" data-aos-delay="200">
+                    <img src="images/2040.png" alt="A futuristic vision of technology and innovation in 2040">
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Course Carousel Section -->
+        <section id="course-carousel-section">
+            <div class="container">
+                <h2 data-aos="fade-up" style="text-align: center; margin-bottom: 40px;">A Continuous Path of Growth</h2>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    <!-- Original 5 Cards -->
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/AOC.png" alt="" class="course-icon"></div>
+                        <h4>Art of Communication</h4>
+                        <p>Building confidence and clarity.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/psp.png" alt="" class="course-icon"></div>
+                        <h4>Problem Solving Power</h4>
+                        <p>Developing resilient, critical thinkers.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/pcm.png" alt="" class="course-icon"></div>
+                        <h4>Productive Computer Mastery</h4>
+                        <p>Mastering the tools of today.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/cod.png" alt="" class="course-icon"></div>
+                        <h4>Coding for Kids</h4>
+                        <p>Creating, not just consuming technology.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/r2.png" alt="" class="course-icon"></div>
+                        <h4>VR & EdTech Innovators</h4>
+                        <p>Pioneering the future of learning.</p>
+                    </div>
+                    <!-- Duplicated 5 Cards for seamless loop -->
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/AOC.png" alt="" class="course-icon"></div>
+                        <h4>Art of Communication</h4>
+                        <p>Building confidence and clarity.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/psp.png" alt="" class="course-icon"></div>
+                        <h4>Problem Solving Power</h4>
+                        <p>Developing resilient, critical thinkers.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/pcm.png" alt="" class="course-icon"></div>
+                        <h4>Productive Computer Mastery</h4>
+                        <p>Mastering the tools of today.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/cod.png" alt="" class="course-icon"></div>
+                        <h4>Coding for Kids</h4>
+                        <p>Creating, not just consuming technology.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="course-icon-wrapper"><img src="images/r2.png" alt="" class="course-icon"></div>
+                        <h4>VR & EdTech Innovators</h4>
+                        <p>Pioneering the future of learning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form Section (Unchanged) -->
+        <section id="register-courses" class="registration-form-section">
+            <div class="container" data-aos="zoom-in">
+                <form class="registration-form">
+                    <h3>Ready to Enroll or Have Questions?</h3>
+                    <div class="form-group">
+                        <label for="parent_name_courses">Parent/Guardian Name:</label>
+                        <input type="text" id="parent_name_courses" name="parent_name_courses" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email_courses">Email Address:</label>
+                        <input type="email" id="email_courses" name="email_courses" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone_courses">Phone Number (Optional):</label>
+                        <input type="tel" id="phone_courses" name="phone_courses">
+                    </div>
+                    <div class="form-group">
+                        <label for="course_select_courses">Select Course of Interest:</label>
+                        <select id="course_select_courses" name="course_select_courses" required>
+                            <option value="">--Please choose an option--</option>
+                            <option value="AOC">Art of Communication (AOC)</option>
+                            <option value="PSP">Problem Solving Power (PSP)</option>
+                            <option value="PCM">Productive Computer Mastery (PCM)</option>
+                            <option value="COD">Coding for Kids (COD)</option>
+                            <option value="VRE">VR & EdTech Innovators (VRE)</option>
+                            <option value="Trial">Free Trial Inquiry</option>
+                            <option value="MoreInfo">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="cta-button register-button">SUBMIT INQUIRY</button>
+                    </div>
+                     <div class="form-group">
+                        <small>We'll guide you to the perfect start for your child's transformative journey!</small>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+       <div class="container">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Our Courses</a>
+                <a href="about.html">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p>© <script>document.write(new Date().getFullYear())</script> Stechie Kids. All Rights Reserved.</p>
+            <p>Empowering Nigeria's Next Generation of Innovators.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
